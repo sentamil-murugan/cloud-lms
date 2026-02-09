@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="header">
+    <h1>Student Dashboard</h1>
+</div>
+
+<div class="dashboard-container">
+
+    <h2>Available Courses</h2>
+
+    <div class="course-grid">
+        {% for course in courses %}
+        <div class="course-card">
+            <h3>{{ course[1] }}</h3>
+            <p>{{ course[2] }}</p>
+            <a href="/enroll/{{ course[0] }}" class="btn-small">Enroll</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <br><br>
+
+    <a href="/mycourses" class="btn">My Courses</a>
+
+    {% if session['username'] == 'admin' %}
+        <a href="/admin" class="btn">Admin Panel</a>
+    {% endif %}
+
+    <a href="/logout" class="btn logout">Logout</a>
+
+</div>
+
+</body>
+</html>

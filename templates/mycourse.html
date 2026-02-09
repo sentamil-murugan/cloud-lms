@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Courses</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="header">
+    <h1>My Enrolled Courses</h1>
+</div>
+
+<div class="dashboard-container">
+
+    <div class="course-grid">
+        {% for course in courses %}
+        <div class="course-card">
+            <h3>{{ course[0] }}</h3>
+            <p>{{ course[1] }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <br>
+    <a href="/dashboard" class="btn">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
